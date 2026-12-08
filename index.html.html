@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blush — салон красоты в Москве | Премиальный уход без боли</title>
+<meta name="description" content="Салон красоты Blush в Москве: стрижки и окрашивание, маникюр, косметология без боли. Онлайн-запись за 30 секунд, гарантия результата.">
+<style>
+:root{
+  --rose:#e91e63; --rose-dark:#c2185b; --blush:#fdeef4; --cream:#fffafc;
+  --ink:#432231; --soft:#b76e8b; --gold:#d4a24c;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',Verdana,Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.65}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+h2{font-size:30px;margin-bottom:10px;color:var(--rose-dark)}
+.sub{color:var(--soft);margin-bottom:28px}
+.btn{display:inline-block;padding:14px 30px;border-radius:40px;text-decoration:none;font-weight:600;transition:.25s}
+.btn-main{background:linear-gradient(135deg,#e91e63,#ff6fa5);color:#fff;box-shadow:0 8px 20px rgba(233,30,99,.35)}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(233,30,99,.45)}
+.btn-ghost{border:2px solid var(--rose);color:var(--rose-dark)}
+.btn-ghost:hover{background:var(--rose);color:#fff}
+
+/* Шапка */
+header{position:sticky;top:0;background:rgba(255,250,252,.95);backdrop-filter:blur(8px);z-index:50;box-shadow:0 2px 12px rgba(233,30,99,.12)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;flex-wrap:wrap;gap:10px}
+.logo{font-size:26px;font-weight:800;letter-spacing:1px;color:var(--rose-dark)}
+.logo span{color:var(--gold)}
+nav a{margin:0 12px;text-decoration:none;color:var(--ink);font-weight:500}
+nav a:hover{color:var(--rose)}
+.phone{font-weight:700;color:var(--rose-dark);text-decoration:none}
+
+/* Первый экран */
+.hero{background:linear-gradient(135deg,#fde7f0 0%,#f8c8dc 45%,#f3a6c5 100%);padding:90px 0;position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.35)}
+.hero::before{width:280px;height:280px;top:-80px;right:-60px}
+.hero::after{width:160px;height:160px;bottom:-50px;left:8%}
+.hero .wrap{position:relative;z-index:2}
+.hero h1{font-size:44px;line-height:1.2;max-width:640px;color:var(--rose-dark)}
+.hero p{font-size:19px;max-width:560px;margin:18px 0 30px}
+.badge{display:inline-block;background:#fff;color:var(--rose-dark);padding:6px 16px;border-radius:20px;font-size:13px;font-weight:600;letter-spacing:.5px;margin-bottom:16px}
+
+/* Преимущества */
+.section{padding:70px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.card{background:#fff;border-radius:18px;padding:26px;box-shadow:0 6px 18px rgba(233,30,99,.08);transition:.25s}
+.card:hover{transform:translateY(-4px)}
+.card .ico{font-size:30px}
+.card h3{margin:10px 0 6px;font-size:18px}
+.card p{font-size:14.5px;color:#7a5565}
+
+/* Услуги */
+#uslugi{background:var(--blush)}
+.service{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 6px 18px rgba(233,30,99,.08);display:flex;flex-direction:column}
+.service .top{height:120px;background:linear-gradient(135deg,#f8c8dc,#e75480);display:flex;align-items:center;justify-content:center;font-size:40px}
+.service .body{padding:18px;flex:1;display:flex;flex-direction:column}
+.service h3{font-size:17px}
+.service .desc{font-size:13.5px;color:#7a5565;flex:1;margin:6px 0 10px}
+.price{font-weight:700;color:var(--rose-dark);font-size:17px}
+.price small{font-weight:400;color:var(--soft);font-size:12px}
+
+/* Мастера */
+.master{text-align:center;background:#fff;border-radius:18px;padding:26px;box-shadow:0 6px 18px rgba(233,30,99,.08)}
+.avatar{width:92px;height:92px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:30px;font-weight:700}
+.a1{background:linear-gradient(135deg,#e91e63,#ff8fb1)}
+.a2{background:linear-gradient(135deg,#c2185b,#f06292)}
+.a3{background:linear-gradient(135deg,#d4a24c,#f6c99f)}
+.master .role{color:var(--soft);font-size:13.5px}
+
+/* Отзывы */
+#otzyvy{background:var(--blush)}
+.quote{background:#fff;border-radius:18px;padding:24px;box-shadow:0 6px 18px rgba(233,30,99,.08)}
+.quote .stars{color:var(--gold);letter-spacing:2px}
+.quote p{font-style:italic;margin:10px 0;font-size:14.5px}
+.quote .name{font-weight:700;color:var(--rose-dark)}
+
+/* Форма */
+#zapis{background:linear-gradient(135deg,#e91e63,#c2185b);color:#fff;text-align:center}
+#zapis h2{color:#fff}
+#zapis .sub{color:#fbd3e0}
+.form{max-width:520px;margin:0 auto;background:#fff;border-radius:20px;padding:30px;color:var(--ink);text-align:left;box-shadow:0 14px 40px rgba(0,0,0,.2)}
+.form label{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}
+.form input,.form select{width:100%;padding:12px 14px;border:1.5px solid #f3c2d6;border-radius:10px;font-size:15px;background:var(--cream)}
+.form input:focus,.form select:focus{outline:none;border-color:var(--rose)}
+.form .btn{width:100%;margin-top:18px;border:none;cursor:pointer;font-size:16px}
+.form .note{font-size:12px;color:var(--soft);margin-top:10px;text-align:center}
+#thanks{display:none;background:#fff;border-radius:20px;padding:40px 30px;max-width:520px;margin:0 auto;box-shadow:0 14px 40px rgba(0,0,0,.2)}
+#thanks b{color:var(--rose-dark)}
+
+/* FAQ */
+details{background:#fff;border-radius:14px;padding:16px 20px;margin-bottom:12px;box-shadow:0 4px 12px rgba(233,30,99,.07)}
+summary{font-weight:700;cursor:pointer;color:var(--rose-dark)}
+details p{margin-top:8px;font-size:14.5px}
+
+/* Контакты */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+.map{background:linear-gradient(135deg,#fde7f0,#f8c8dc);border-radius:18px;height:260px;display:flex;align-items:center;justify-content:center;color:var(--rose-dark);font-weight:600;text-align:center;padding:20px}
+
+footer{background:var(--ink);color:#f4c7d8;padding:34px 0;text-align:center;font-size:14px}
+footer a{color:#ff8fb1;text-decoration:none}
+
+@media(max-width:760px){
+  .hero h1{font-size:30px}
+  h2{font-size:24px}
+  nav{display:none}
+  .contact-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body id="top">
+
+<!-- ============================================================
+     КОД ЯНДЕКС.МЕТРИКИ (ЛР №2, шаг 3–4)
+     1. Зарегистрируйте счётчик на metrika.yandex.ru
+     2. В настройках счётчика включите: Вебвизор, карту скроллинга,
+        карту кликов.
+     3. Скопируйте выданный код и вставьте его ЦЕЛИКОМ
+        сразу после этого комментария:
+     <script type="text/javascript">
+        (function(m,e,t,r,i,k,a){...})();
+        ym(XXXXXXXX, "init", { clickmap:true, trackLinks:true,
+        accurateTrackBounce:true, webvisor:true });
+     </script>
+============================================================ -->
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114957821', 'ym');
+
+    ym(114957821, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114957821" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+<header>
+  <div class="wrap nav">
+    <div class="logo">Blush<span>.</span></div>
+    <nav>
+      <a href="#uslugi">Услуги</a>
+      <a href="#masters">Мастера</a>
+      <a href="#ceny">Цены</a>
+      <a href="#otzyvy">Отзывы</a>
+      <a href="#kontakty">Контакты</a>
+    </nav>
+    <div>
+      <a class="phone" href="tel:+74951234567">+7 (495) 123-45-67</a>
+      &nbsp;
+      <a class="btn btn-main" href="#zapis">Записаться</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="badge">Салон красоты бизнес-класса · Москва</span>
+    <h1>Красота без боли — в пару кликов</h1>
+    <p>Деликатные процедуры на аппаратах с охлаждением, мастера с медицинским
+    образованием и онлайн-запись за 30 секунд. Премиальный уход, после которого
+    хочется возвращаться.</p>
+    <a class="btn btn-main" href="#zapis">Записаться онлайн</a>
+    &nbsp;
+    <a class="btn btn-ghost" href="tel:+74951234567">Позвонить</a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>Почему выбирают Blush</h2>
+    <p class="sub">Четыре причины, по которым наши клиентки приводят подруг.</p>
+    <div class="cards">
+      <div class="card"><div class="ico">🪶</div><h3>Уход без боли</h3>
+        <p>Аппараты с системой охлаждения и мягкие протоколы: даже чистка лица
+        и шугаринг проходят комфортно.</p></div>
+      <div class="card"><div class="ico">🎓</div><h3>Мастера с мед. образованием</h3>
+        <p>Косметологи с профильным дипломом, каждый мастер повышает
+        квалификацию минимум раз в год.</p></div>
+      <div class="card"><div class="ico">⏱️</div><h3>Запись за 30 секунд</h3>
+        <p>Выберите услугу, мастера и время онлайн — подтверждение придёт
+        в мессенджер.</p></div>
+      <div class="card"><div class="ico">🤍</div><h3>Гарантия результата</h3>
+        <p>Если эффект не устроил — бесплатная коррекция в течение 14 дней
+        после визита.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="uslugi">
+  <div class="wrap">
+    <h2>Услуги и цены</h2>
+    <p class="sub">Финальная стоимость называет мастер до начала процедуры — без сюрпризов в чеке.</p>
+    <div class="cards">
+      <div class="service"><div class="top">💇‍♀️</div><div class="body">
+        <h3>Стрижка и укладка</h3><p class="desc">Женские стрижки любой сложности, укладка, уход для волос.</p>
+        <div class="price">от 2 500 ₽ <small>· 60–90 мин</small></div></div></div>
+      <div class="service"><div class="top">🎨</div><div class="body">
+        <h3>Окрашивание</h3><p class="desc">AirTouch, шатуш, балаяж, тонирование безаммиачными красителями.</p>
+        <div class="price">от 6 500 ₽ <small>· 2–4 ч</small></div></div></div>
+      <div class="service"><div class="top">💅</div><div class="body">
+        <h3>Маникюр</h3><p class="desc">Аппаратный маникюр, гель-лак, укрепление и дизайн ногтей.</p>
+        <div class="price">от 2 900 ₽ <small>· 60–120 мин</small></div></div></div>
+      <div class="service"><div class="top">🦶</div><div class="body">
+        <h3>Педикюр</h3><p class="desc">Аппаратный и комбинированный педикюр, SPA-уход для стоп.</p>
+        <div class="price">от 3 500 ₽ <small>· 60–90 мин</small></div></div></div>
+      <div class="service"><div class="top">👁️</div><div class="body">
+        <h3>Ресницы и брови</h3><p class="desc">Ламинирование ресниц, архитектура и окрашивание бровей.</p>
+        <div class="price">от 3 200 ₽ <small>· 60–90 мин</small></div></div></div>
+      <div class="service"><div class="top">✨</div><div class="body">
+        <h3>Косметология</h3><p class="desc">Чистки, пилинги, массаж лица, уходовые программы без боли.</p>
+        <div class="price">от 4 800 ₽ <small>· 60–120 мин</small></div></div></div>
+      <div class="service"><div class="top">🪷</div><div class="body">
+        <h3>Шугаринг</h3><p class="desc">Деликатная депиляция сахарной пастой с охлаждающим уходом.</p>
+        <div class="price">от 1 800 ₽ <small>· 30–60 мин</small></div></div></div>
+      <div class="service"><div class="top">👰</div><div class="body">
+        <h3>Макияж и образы</h3><p class="desc">Вечерний, свадебный макияж и укладки, репетиция образа.</p>
+        <div class="price">от 5 500 ₽ <small>· 60–120 мин</small></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="masters">
+  <div class="wrap">
+    <h2>Наши мастера</h2>
+    <p class="sub">Команда, которой доверяют самое дорогое — своё отражение в зеркале.</p>
+    <div class="cards">
+      <div class="master"><div class="avatar a1">АК</div><h3>Анна Ковалёва</h3>
+        <p class="role">Топ-стилист, колорист · стаж 9 лет</p></div>
+      <div class="master"><div class="avatar a2">МС</div><h3>Мария Соколова</h3>
+        <p class="role">Косметолог-эстетист · мед. образование</p></div>
+      <div class="master"><div class="avatar a3">ДЛ</div><h3>Дарья Лебедева</h3>
+        <p class="role">Мастер маникюра и педикюра · стаж 6 лет</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="ceny">
+  <div class="wrap">
+    <h2>Честные цены</h2>
+    <p class="sub">Мы не прячем стоимость: прайс открыт, цена фиксируется при записи.</p>
+    <div class="cards">
+      <div class="card"><h3>Комплекс «Уход за собой»</h3><p>Стрижка + окрашивание + уход.
+        Выгода до 20% по сравнению с услугами по отдельности.</p>
+        <div class="price">от 7 900 ₽</div></div>
+      <div class="card"><h3>Комплекс «Идеальные руки»</h3><p>Маникюр + гель-лак + уход за кутикулой.
+        Идеально перед отпуском и праздниками.</p>
+        <div class="price">от 3 600 ₽</div></div>
+      <div class="card"><h3>Подарочный сертификат</h3><p>Сертификат на любую сумму от 3 000 ₽.
+        Электронный или в подарочной коробке.</p>
+        <div class="price">от 3 000 ₽</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="otzyvy">
+  <div class="wrap">
+    <h2>Отзывы</h2>
+    <p class="sub">Средняя оценка 4,9 из 5 по 300+ отзывам.</p>
+    <div class="cards">
+      <div class="quote"><div class="stars">★★★★★</div>
+        <p>«Впервые в жизни косметолог — это не страшно. Делала чистку с охлаждением,
+        вообще без неприятных ощущений. Уже записалась на следующий раз.»</p>
+        <div class="name">Анна, 32 года</div></div>
+      <div class="quote"><div class="stars">★★★★★</div>
+        <p>«Красила волосы в сложный блонд — сохранили качество, волосы живые.
+        Анна — волшебница. Запись онлайн правда заняла полминуты.»</p>
+        <div class="name">Мария, 28 лет</div></div>
+      <div class="quote"><div class="stars">★★★★★</div>
+        <p>«Хожу на маникюр к Дарье третий год. Идеальные блики, держится
+        по три недели. И салон в двух минутах от дома.»</p>
+        <div class="name">Ольга, 41 год</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="zapis">
+  <div class="wrap">
+    <h2>Запишитесь за 30 секунд</h2>
+    <p class="sub">Оставьте номер — администратор перезвонит в течение 15 минут
+    и подберёт удобное время.</p>
+    <form class="form" id="booking" onsubmit="return sendForm(event)">
+      <label for="f-name">Ваше имя</label>
+      <input id="f-name" name="name" type="text" placeholder="Например, Анна" required>
+      <label for="f-phone">Телефон</label>
+      <input id="f-phone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" required>
+      <label for="f-service">Услуга</label>
+      <select id="f-service" name="service">
+        <option>Стрижка и укладка</option>
+        <option>Окрашивание</option>
+        <option>Маникюр</option>
+        <option>Педикюр</option>
+        <option>Ресницы и брови</option>
+        <option>Косметология</option>
+        <option>Шугаринг</option>
+        <option>Макияж</option>
+      </select>
+      <button class="btn btn-main" type="submit" id="btn_zapis">Записаться</button>
+      <div class="note">Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных.</div>
+    </form>
+    <div id="thanks"><h3 style="color:var(--rose-dark);font-size:22px">Спасибо! 💐</h3>
+      <p>Заявка принята. Администратор позвонит вам в течение 15 минут.</p></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>Частые вопросы</h2>
+    <details open><summary>Как записаться на процедуру?</summary>
+      <p>Онлайн через форму на этой странице, по телефону +7 (495) 123-45-67
+      или в мессенджере. Подтверждение записи приходит сразу.</p></details>
+    <details><summary>Можно ли перенести или отменить запись?</summary>
+      <p>Да, бесплатно — не позднее чем за 3 часа до визита. Просто позвоните
+      или напишите нам.</p></details>
+    <details><summary>Какая косметика используется?</summary>
+      <p>Только профессиональные средства премиум-класса. Список брендов и
+      составы покажем по запросу на консультации.</p></details>
+    <details><summary>Есть ли парковка?</summary>
+      <p>Да, для клиентов салона парковка во дворе бесплатная — сообщите номер
+      авто администратору при записи.</p></details>
+  </div>
+</section>
+
+<section class="section" id="kontakty">
+  <div class="wrap">
+    <h2>Контакты</h2>
+    <p class="sub">Ждём вас каждый день с 9:00 до 21:00.</p>
+    <div class="contact-grid">
+      <div>
+        <p><b>Адрес:</b> Москва, ул. Пионерская, 12 (5 минут от метро «Университет»)</p>
+        <p><b>Телефон:</b> <a class="phone" href="tel:+74951234567">+7 (495) 123-45-67</a></p>
+        <p><b>Часы работы:</b> ежедневно 9:00–21:00</p>
+        <p><b>E-mail:</b> hello@blush-beauty.example</p>
+        <p style="margin-top:16px"><a class="btn btn-main" href="#zapis">Записаться онлайн</a></p>
+      </div>
+      <div class="map">🗺️ Здесь разместите карту (Яндекс.Карты / Google Maps) —
+        вставьте код виджета вместо этого блока.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo" style="color:#ff8fb1">Blush<span>.</span></div>
+    <p>Салон красоты бизнес-класса · Москва, ул. Пионерская, 12</p>
+    <p>+7 (495) 123-45-67 · hello@blush-beauty.example</p>
+    <p>© 2026 Blush. Демонстрационный сайт для лабораторной работы.</p>
+  </div>
+</footer>
+
+<script>S
+function sendForm(e){
+  e.preventDefault();
+  // Здесь при желании добавьте вызов цели Метрики:
+  // ym(XXXXXXXX,'reachGoal','forma_zapis');
+  document.getElementById('booking').style.display='none';
+  document.getElementById('thanks').style.display='block';
+  return false;
+}
+</script>
+</body>
+</html>
